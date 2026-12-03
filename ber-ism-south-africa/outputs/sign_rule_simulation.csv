@@ -1,0 +1,10 @@
+series,rule,negative_run_pct,positive_run_pct
+smooth,paper's rule,12.6,12.9
+smooth,flat months skipped,12.6,12.9
+smooth,flat months skipped + median-centred (baseline),12.1,13.2
+stop-start,paper's rule,37.7,2.3
+stop-start,flat months skipped,0.0,88.6
+stop-start,flat months skipped + median-centred (baseline),13.8,11.5
+once a year,paper's rule,0.0,0.0
+once a year,flat months skipped,10.5,10.4
+once a year,flat months skipped + median-centred (baseline),7.3,8.2

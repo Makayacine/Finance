@@ -1,0 +1,10 @@
+__pycache__/
+.edge-profile/
+/*.zip
+/*.pdf
+# BEA's raw flat files (48 MB): the README links them
+data/raw/bea/
+data/raw/frbsf/*
+!data/raw/frbsf/ism_data.csv
+outputs/brief/*.png
+outputs/web/*.png

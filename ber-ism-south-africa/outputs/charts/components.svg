@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='249.45pt' height='164.41pt' viewBox='0 0 249.45 164.41'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHwyNDkuNDV8MC4wMHwxNjQuNDE='>
+    <rect x='0.00' y='0.00' width='249.45' height='164.41' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHwyNDkuNDV8MC4wMHwxNjQuNDE=)'>
+<rect x='0.00' y='0.00' width='249.45' height='164.41' style='stroke-width: 0.82; stroke: none; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpMzIuNzF8MjQzLjQ3fDMuOTl8MTI1LjEy'>
+    <rect x='32.71' y='3.99' width='210.76' height='121.14' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMzIuNzF8MjQzLjQ3fDMuOTl8MTI1LjEy)'>
+<rect x='32.71' y='3.99' width='210.76' height='121.14' style='stroke-width: 0.82; stroke: none; fill: #FFFFFF;' />
+<polyline points='32.71,125.12 243.47,125.12 ' style='stroke-width: 0.82; stroke: #BEBEBE; stroke-linecap: butt;' />
+<polyline points='32.71,96.32 243.47,96.32 ' style='stroke-width: 0.82; stroke: #BEBEBE; stroke-linecap: butt;' />
+<polyline points='32.71,67.51 243.47,67.51 ' style='stroke-width: 0.82; stroke: #BEBEBE; stroke-linecap: butt;' />
+<polyline points='32.71,38.70 243.47,38.70 ' style='stroke-width: 0.82; stroke: #BEBEBE; stroke-linecap: butt;' />
+<polyline points='32.71,9.90 243.47,9.90 ' style='stroke-width: 0.82; stroke: #BEBEBE; stroke-linecap: butt;' />
+<polyline points='34.78,109.77 36.83,104.84 38.96,109.74 41.08,120.43 43.14,120.43 45.27,118.29 47.32,107.67 49.45,113.97 51.57,110.49 53.49,114.12 55.62,102.25 57.67,97.99 59.80,113.60 61.86,109.08 63.98,85.89 66.11,116.74 68.16,125.12 70.29,125.12 72.35,125.12 74.47,122.96 76.60,125.12 78.58,123.28 80.71,119.76 82.77,125.12 84.89,122.59 86.95,120.05 89.07,120.37 91.20,112.73 93.26,109.42 95.38,99.28 97.44,77.59 99.56,118.41 101.69,109.34 103.61,108.18 105.73,90.15 107.79,99.40 109.91,108.47 111.97,106.51 114.10,97.76 116.22,108.62 118.28,108.33 120.40,108.53 122.46,109.62 124.59,99.89 126.71,116.74 128.63,118.81 130.76,108.10 132.81,68.83 134.94,85.57 136.99,47.72 139.12,68.26 141.24,66.21 143.30,45.39 145.43,79.00 147.48,78.60 149.61,72.64 151.73,100.35 153.65,112.07 155.78,102.25 157.84,94.53 159.96,94.04 162.02,106.86 164.14,107.95 166.27,101.50 168.32,97.04 170.45,114.90 172.51,109.45 174.63,115.76 176.76,117.40 178.74,125.12 180.87,111.96 182.93,119.99 185.05,92.92 187.11,122.87 189.23,117.52 191.36,104.38 193.42,98.91 195.54,86.26 197.60,102.08 199.72,114.18 201.85,114.12 203.77,122.36 205.89,118.61 207.95,115.96 210.07,115.01 212.13,119.76 214.26,125.12 216.38,79.38 218.44,74.97 220.56,75.72 222.62,57.05 224.75,72.58 226.87,76.04 228.79,58.69 230.92,51.15 232.97,54.78 235.10,62.93 237.15,81.08 239.28,73.33 241.40,98.50 ' style='stroke-width: 1.49; stroke: #FF790F; stroke-linecap: butt;' />
+<polyline points='34.78,104.18 36.83,99.22 38.96,84.65 41.08,65.90 43.14,106.46 45.27,77.99 47.32,45.16 49.45,43.83 51.57,23.72 53.49,14.07 55.62,33.86 57.67,57.20 59.80,51.44 61.86,55.21 63.98,52.21 66.11,42.94 68.16,33.58 70.29,18.97 72.35,20.30 74.47,9.75 76.60,34.50 78.58,37.72 80.71,31.13 82.77,10.19 84.89,32.19 86.95,37.15 89.07,53.94 91.20,48.67 93.26,39.39 95.38,42.62 97.44,63.94 99.56,53.08 101.69,46.80 103.61,17.16 105.73,30.32 107.79,32.74 109.91,31.62 111.97,47.29 114.10,42.25 116.22,76.30 118.28,88.77 120.40,68.60 122.46,83.76 124.59,71.83 126.71,89.23 128.63,57.31 130.76,62.73 132.81,76.87 134.94,115.93 136.99,107.72 139.12,116.13 141.24,107.35 143.30,103.43 145.43,116.68 147.48,113.83 149.61,94.16 151.73,97.50 153.65,47.72 155.78,74.16 157.84,72.69 159.96,101.36 162.02,81.22 164.14,92.74 166.27,102.13 168.32,112.27 170.45,106.17 172.51,113.22 174.63,119.59 176.76,108.27 178.74,83.15 180.87,83.93 182.93,92.80 185.05,109.19 187.11,98.33 189.23,93.52 191.36,63.68 193.42,58.90 195.54,54.49 197.60,60.74 199.72,44.70 201.85,40.66 203.77,71.08 205.89,78.11 207.95,58.15 210.07,41.44 212.13,30.32 214.26,58.06 216.38,25.65 218.44,34.44 220.56,36.20 222.62,47.09 224.75,50.86 226.87,39.88 228.79,42.56 230.92,96.89 232.97,101.50 235.10,101.70 237.15,100.18 239.28,92.63 241.40,82.75 ' style='stroke-width: 1.49; stroke: #0154C3; stroke-linecap: butt;' />
+<rect x='32.71' y='3.99' width='210.76' height='121.14' style='stroke-width: 0.82; stroke: none;' />
+</g>
+<g clip-path='url(#cpMC4wMHwyNDkuNDV8MC4wMHwxNjQuNDE=)'>
+<text x='31.02' y='128.17' text-anchor='end' style='font-size: 8.50px; font-family: "Arial";' textLength='12.30px' lengthAdjust='spacingAndGlyphs'>0%</text>
+<text x='31.02' y='99.36' text-anchor='end' style='font-size: 8.50px; font-family: "Arial";' textLength='17.03px' lengthAdjust='spacingAndGlyphs'>10%</text>
+<text x='31.02' y='70.56' text-anchor='end' style='font-size: 8.50px; font-family: "Arial";' textLength='17.03px' lengthAdjust='spacingAndGlyphs'>20%</text>
+<text x='31.02' y='41.75' text-anchor='end' style='font-size: 8.50px; font-family: "Arial";' textLength='17.03px' lengthAdjust='spacingAndGlyphs'>30%</text>
+<text x='31.02' y='12.94' text-anchor='end' style='font-size: 8.50px; font-family: "Arial";' textLength='17.03px' lengthAdjust='spacingAndGlyphs'>40%</text>
+<text x='49.45' y='132.91' text-anchor='middle' style='font-size: 8.50px; font-family: "Arial";' textLength='18.94px' lengthAdjust='spacingAndGlyphs'>2019</text>
+<text x='99.56' y='132.91' text-anchor='middle' style='font-size: 8.50px; font-family: "Arial";' textLength='18.94px' lengthAdjust='spacingAndGlyphs'>2021</text>
+<text x='149.61' y='132.91' text-anchor='middle' style='font-size: 8.50px; font-family: "Arial";' textLength='18.94px' lengthAdjust='spacingAndGlyphs'>2023</text>
+<text x='199.72' y='132.91' text-anchor='middle' style='font-size: 8.50px; font-family: "Arial";' textLength='18.94px' lengthAdjust='spacingAndGlyphs'>2025</text>
+<text transform='translate(10.08,64.55) rotate(-90)' text-anchor='middle' style='font-size: 8.50px; font-family: "Arial";' textLength='76.11px' lengthAdjust='spacingAndGlyphs'>Share of CPI basket</text>
+<rect x='66.25' y='141.17' width='143.69' height='21.24' style='stroke-width: 0.82; stroke: none; fill: #FFFFFF;' />
+<line x1='68.23' y1='145.43' x2='84.11' y2='145.43' style='stroke-width: 1.49; stroke: #FF790F; stroke-linecap: butt;' />
+<line x1='68.23' y1='158.16' x2='84.11' y2='158.16' style='stroke-width: 1.49; stroke: #0154C3; stroke-linecap: butt;' />
+<text x='90.32' y='148.47' style='font-size: 8.50px; font-family: "Arial";' textLength='116.28px' lengthAdjust='spacingAndGlyphs'>Share with positive momentum</text>
+<text x='90.32' y='161.21' style='font-size: 8.50px; font-family: "Arial";' textLength='119.61px' lengthAdjust='spacingAndGlyphs'>Share with negative momentum</text>
+</g>
+</g>
+</svg>

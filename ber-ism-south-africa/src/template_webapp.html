@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>South Africa Inflation Shock Momentum Index</title>
+<style>
+:root{--bg:#fff;--fg:#111;--muted:#595959;--navy:#002E60;--blue:#0154C3;--orange:#FF790F;--grid:#d9dee3;--card:#f3f6fa;--border:#c9d3de;--gold:#b79962;--ctl:#fff;--btn:#0154C3;--btnfg:#fff;--secfg:#0154C3;--onbg:#002E60;--onfg:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1620;--fg:#e8eef5;--muted:#9fb0c2;--navy:#9cc4ff;--blue:#4d93ff;--orange:#FF8F33;--grid:#2a3949;--card:#15222f;--border:#2e4054;--gold:#cdb27c;--ctl:#0d1620;--btn:#2f6fd6;--secfg:#8fbcff;--onbg:#e8eef5;--onfg:#002E60}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.45}
+header{background:#002E60;color:#fff;padding:14px 16px;border-bottom:4px solid #FF790F}
+header h1{margin:0;font-size:1.25rem}header p{margin:2px 0 0;font-size:.85rem;opacity:.85}
+main{max-width:1200px;margin:0 auto;padding:16px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--blue);border-radius:6px;padding:10px 12px}
+.tile .l{font-size:.75rem;color:var(--muted)}.tile .v{font-size:1.6rem;font-weight:700}
+.tile.p{border-top-color:var(--orange)}.tile.n{border-top-color:var(--blue)}.tile.i{border-top-color:var(--navy)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+label,.lbl{display:block;font-size:.75rem;color:var(--muted);margin-bottom:3px}
+select,button,input[type=month]{width:100%;font:inherit;padding:7px 8px;border:1px solid var(--border);border-radius:5px;background:var(--ctl);color:var(--fg)}
+button{background:var(--btn);color:var(--btnfg);border-color:var(--btn);cursor:pointer;width:auto}
+button.sec{background:var(--ctl);color:var(--secfg)}button.on{background:var(--onbg);color:var(--onfg);border-color:var(--onbg)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.row .chk{display:flex;gap:6px;align-items:center;margin:0 10px 0 0;font-size:.85rem;color:var(--fg)}
+.chart{position:relative;height:440px;border:1px solid var(--border);border-radius:6px;padding:8px}
+.note{font-size:.8rem;color:var(--muted);margin:8px 0}
+details{margin-top:16px;border:1px solid var(--border);border-radius:6px;padding:8px 12px}summary{cursor:pointer;font-weight:600;color:var(--secfg)}
+@media (max-width:600px){.tiles{grid-template-columns:1fr}.chart{height:340px}.ctl{grid-template-columns:1fr}.tile .v{font-size:1.3rem}}
+</style></head><body>
+<header><h1>South Africa Inflation Shock Momentum Index</h1><p>How broad is the build-up in inflation pressure, and how forcefully is it spreading?</p></header>
+<main>
+<div class="tiles" aria-live="polite">
+<div class="tile i"><div class="l">ISM <span id="t0d"></span></div><div class="v" id="t0">-</div></div>
+<div class="tile p"><div class="l">Positive momentum share</div><div class="v" id="t1">-</div></div>
+<div class="tile n"><div class="l">Negative momentum share</div><div class="v" id="t2">-</div></div></div>
+<div class="ctl">
+<div><label for="g">Series</label><select id="g"></select></div>
+<div><label for="v">Model</label><select id="v"></select></div>
+<div><label for="k">Run length k</label><select id="k"><option>2</option><option>3</option><option>4</option></select></div>
+<div><label for="c">Compare with</label><select id="c"><option value="">None</option></select></div>
+<div><label for="s">Start</label><input type="month" id="s"></div>
+<div><label for="e">End</label><input type="month" id="e"></div></div>
+<div class="row"><button id="reset" class="sec">Reset to baseline</button>
+<span class="note" style="margin:0">Baseline = Headline, AR(1), k=3, as in the paper.</span></div>
+<div class="row" role="group" aria-label="Date range"><span class="lbl" style="margin:0 4px 0 0">Range</span>
+<button class="sec" data-r="12">1Y</button><button class="sec" data-r="24">2Y</button><button class="sec" data-r="36">3Y</button><button class="sec" data-r="60">5Y</button><button class="sec" data-r="0">All</button></div>
+<div class="row" role="group" aria-label="Chart display">
+<button class="sec" data-m="ism">ISM only</button><button class="sec" data-m="both">ISM with components</button><button class="sec" data-m="comp">Components only</button>
+<button class="sec" data-t="line">Line</button><button class="sec" data-t="bar">Bar</button>
+<label class="chk" for="cpi"><input type="checkbox" id="cpi"> Overlay CPI y/y (right axis)</label></div>
+<div class="chart"><canvas id="ch" role="img" aria-label="Inflation Shock Momentum Index time series"></canvas></div>
+<div class="row" style="margin-top:10px"><button id="dl1">Download full dataset (CSV)</button><button id="dl2">Download current view (CSV)</button></div>
+<details><summary>Method</summary>
+<p>For every category priced monthly we fit a rolling autoregressive model to its monthly price change, with month-of-year dummies because Stats SA indices are not seasonally adjusted. The model residual is the shock: the part of this month's price change that the recent past does not explain.</p>
+<p>A category counts as showing positive (negative) momentum when its last k shocks are all positive (negative). Many South African prices change only now and then, so two adjustments keep the sign test fair. A month in which a category's index does not move carries no sign: an unchanged price is not news. And each price change is judged against the category's typical surprise (the median shock in the window) rather than against zero, so prices that sit still and then jump are not tilted towards either sign. Quarterly-priced rents and once-a-year school fees are read at their own pricing rhythm.</p>
+<p>Category shares are weighted by price-updated Stats SA basket weights, lagged one month. The ISM is the weighted share of categories with positive momentum minus the weighted share with negative momentum, so it ranges from -1 to 1. A rising index means pressure is building across more of the basket.</p>
+<p>Series: Headline, Core, Goods, Services ex housing, Housing, Core goods, Administered and Market prices. Model variants: AR(1), AR(3), AR(12), AR(1) without month dummies, AR(1) with the paper's own sign rule (every month's residual signed against zero), and AR(1) with a 5-year window. The baseline variants start in 2018, when the first ten-year window is complete; the 5-year window starts in 2013.</p>
+<p>Method: Lansing and Shapiro (2026), FRBSF Working Paper 2026-10. Data: Stats SA P0141.</p></details>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+<script id="csv" type="text/plain">__CSV__</script>
+<script>
+const RAW=document.getElementById('csv').textContent.trim();
+const L=RAW.split(/\r?\n/),H=L[0].split(',');
+const rows=L.slice(1).map(l=>l.split(',').map((x,i)=>i===0||x===''?(x||null):parseFloat(x)));
+const col={};H.forEach((h,i)=>col[h]=i);
+const dates=rows.map(r=>r[0]);
+const num=(r,h)=>{const x=r[col[h]];return typeof x==='number'&&!isNaN(x)?x:null};
+const G=[['headline','Headline'],['core','Core'],['goods','Goods'],['services','Services ex housing'],['housing','Housing'],['coregoods','Core goods'],['administered','Administered'],['market','Market']];
+const V=[['ar1','AR(1)'],['ar3','AR(3)'],['ar12','AR(12)'],['ar1_noseas','AR(1) without month dummies'],['ar1_flatsigned',"AR(1), the paper's sign rule"],['ar1_short','AR(1) 5-year window']];
+const $=id=>document.getElementById(id);
+function fill(id,a){a.forEach(function(o){$(id).add(new Option(o[1],o[0]))})}
+fill('g',G);fill('v',V);fill('c',G);
+const st={mode:'ism',type:'line',all:true};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const name=g=>G.find(x=>x[0]===g)[1];
+const key=(g,v,k,p)=>'ismi_'+g+'_'+(p?p+'_':'')+v+'_k'+k;
+function lastIdx(g,v,k){for(let i=rows.length-1;i>=0;i--)if(num(rows[i],key(g,v,k))!==null)return i;return -1}
+function firstIdx(g,v,k){return rows.findIndex(r=>num(r,key(g,v,k))!==null)}
+function setRange(n){st.all=!n;const last=dates.length-1;const first=n?Math.max(0,last-n+1):Math.max(0,firstIdx($('g').value,$('v').value,$('k').value));$('s').value=dates[first];$('e').value=dates[last]}
+function reset(){$('g').value='headline';$('v').value='ar1';$('k').value='3';$('c').value='';$('cpi').checked=false;st.mode='ism';st.type='line';setRange(0);draw()}
+function view(){const s=$('s').value,e=$('e').value;const idx=[];dates.forEach((d,i)=>{if((!s||d>=s)&&(!e||d<=e))idx.push(i)});return idx}
+let chart;
+function draw(){
+ const g=$('g').value,v=$('v').value,k=$('k').value,c=$('c').value;
+ const idx=view(),lab=idx.map(i=>dates[i]+'-01');
+ const ser=(gg,p)=>idx.map(i=>num(rows[i],key(gg,v,k,p)));
+ const li=lastIdx(g,v,k);
+ const f=x=>x===null?'-':x.toFixed(3);
+ if(li>=0){$('t0').textContent=f(num(rows[li],key(g,v,k)));$('t1').textContent=f(num(rows[li],key(g,v,k,'positive')));$('t2').textContent=f(num(rows[li],key(g,v,k,'negative')));$('t0d').textContent='('+dates[li]+')'}
+ else{['t0','t1','t2'].forEach(i=>$(i).textContent='n/a');$('t0d').textContent=''}
+ const bar=st.type==='bar',ds=[];
+ const orange=css('--orange'),blue=css('--blue'),navy=css('--navy'),gold=css('--gold'),muted=css('--muted'),grid=css('--grid');
+ const ism=ser(g);
+ if(st.mode!=='comp'){
+  ds.push(bar?{type:'bar',label:'ISM '+name(g),data:ism,backgroundColor:ism.map(x=>x>=0?orange:blue),order:2,yAxisID:'y'}
+   :{type:'line',label:'ISM '+name(g),data:ism,borderColor:navy,backgroundColor:navy,borderWidth:3,pointRadius:0,spanGaps:false,yAxisID:'y'})}
+ if(st.mode!=='ism'){
+  ds.push({type:bar?'bar':'line',label:'Positive share',data:ser(g,'positive'),borderColor:orange,backgroundColor:orange,borderWidth:2,pointRadius:0,yAxisID:'y'});
+  ds.push({type:bar?'bar':'line',label:'Negative share',data:ser(g,'negative'),borderColor:blue,backgroundColor:blue,borderWidth:2,pointRadius:0,yAxisID:'y'})}
+ if(c&&st.mode!=='comp')ds.push({type:'line',label:'ISM '+name(c)+' (compare)',data:ser(c),borderColor:gold,backgroundColor:gold,borderWidth:2.5,borderDash:[6,4],pointRadius:0,yAxisID:'y'});
+ if($('cpi').checked)ds.push({type:'line',label:'CPI y/y, % (right axis)',data:idx.map(i=>num(rows[i],'cpi_yoy')),borderColor:navy,backgroundColor:navy,borderWidth:1.25,borderDash:[2,3],pointStyle:'rectRot',pointRadius:0,yAxisID:'y1'});
+ const sc={x:{type:'time',time:{unit:idx.length>36?'year':'month',tooltipFormat:'MMM yyyy',displayFormats:{month:'MMM yy',year:'yyyy'}},grid:{display:false},ticks:{color:muted,maxTicksLimit:8}},
+  y:{title:{display:true,text:st.mode==='comp'?'Share of basket':'Index / share',color:muted},grid:{color:grid},ticks:{color:muted}},
+  y1:{display:$('cpi').checked,position:'right',grid:{display:false},title:{display:true,text:'Headline CPI (all urban areas) y/y, %',color:muted},ticks:{color:muted}}};
+ $('ch').setAttribute('aria-label','Inflation Shock Momentum Index, '+name(g)+', '+(li>=0?'latest '+dates[li]+': '+f(num(rows[li],key(g,v,k))):'no data'));
+ if(chart)chart.destroy();
+ chart=new Chart($('ch'),{type:'line',data:{labels:lab,datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
+  plugins:{legend:{position:'bottom',labels:{color:muted,usePointStyle:true}}},scales:sc}});
+ document.querySelectorAll('[data-m]').forEach(b=>{const on=b.dataset.m===st.mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ document.querySelectorAll('[data-t]').forEach(b=>{const on=b.dataset.t===st.type;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+}
+function dl(nm,lines){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.download=nm;a.click()}
+['g','v','k'].forEach(i=>$(i).addEventListener('change',()=>{if(st.all)setRange(0);draw()}));
+['s','e'].forEach(i=>$(i).addEventListener('change',()=>{st.all=false;draw()}));
+['c','cpi'].forEach(i=>$(i).addEventListener('change',draw));
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{setRange(+b.dataset.r);draw()});
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;draw()});
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.type=b.dataset.t;draw()});
+$('reset').onclick=reset;
+$('dl1').onclick=()=>dl('sa_ism_data.csv',L);
+$('dl2').onclick=()=>{const g=$('g').value,v=$('v').value,k=$('k').value;const hs=['cpi_yoy',key(g,v,k,'positive'),key(g,v,k,'negative'),key(g,v,k)];
+ dl('sa_ism_view.csv',[['date'].concat(hs).join(','),...view().map(i=>[dates[i]].concat(hs.map(h=>{const x=num(rows[i],h);return x===null?'':x})).join(','))])};
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);
+reset();
+</script></body></html>
