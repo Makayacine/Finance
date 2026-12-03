@@ -3,9 +3,10 @@
 **Quantitative developer building credit-risk, fixed-income and market-data systems, from
 statistical models to cloud pipelines on AWS and Azure.**
 
-Seven of the projects are end-to-end AWS data pipelines, one is an Azure port of one of them, and
-one is a notebook analysis of South African bank stocks. Every pipeline runs end to end on a laptop
-with no AWS account, from a sample committed beside it.
+Seven of the projects are end-to-end AWS data pipelines, one is an Azure port of one of them, one
+rebuilds the San Francisco Fed's Inflation Shock Momentum index for South Africa, and one is a
+notebook analysis of South African bank stocks. Every pipeline runs end to end on a laptop with no
+AWS account, from a sample committed beside it.
 
 ## Featured projects
 
@@ -74,6 +75,30 @@ continuous across a coupon date either way. A bill a few days from maturity can:
 2026 the six shortest bills yield 3.82-3.88% counted from Monday's settlement, and as little as
 0.95% counted from the Friday price date.
 
+### Inflation shock momentum in South Africa — [`ber-ism-south-africa`](ber-ism-south-africa/)
+
+The San Francisco Fed's Inflation Shock Momentum index (Lansing and Shapiro 2026), rebuilt on Stats
+SA's CPI: the basket share of categories whose last three price changes all came in above what
+their own history predicted, less the share whose last three all came in below. The engine was
+matched to the Fed's published US index before it touched South African data, then adapted to
+Stats SA's 51 categories, which are not seasonally adjusted and many of which sit flat for months
+before they jump. It is built in Python and charted in R, with a two-page brief, an interactive
+page and a walkthrough notebook.
+
+![South Africa's Inflation Shock Momentum index from 2018 to September 2026: the net share of the CPI basket in momentum as monthly bars, orange above zero and blue below, against headline CPI inflation; positive from May 2022 to January 2023 and from April to August 2026, negative in most other months](ber-ism-south-africa/outputs/charts/hero_ism_cpi.png)
+
+| Measure | Result |
+| --- | --- |
+| US housing index, months matching the Fed's published one to 3 decimals | 100%, for every model and run length |
+| US headline index, correlation with the Fed's: AR(1), runs of three | 0.9994 |
+| South Africa, September 2026: basket with positive / negative momentum | 9.2% / 14.7%, an index of -5.5% |
+
+The telling problem: many South African prices sit flat for months and then jump, and against a
+positive expected change the paper's sign rule reads every flat month as a negative shock. On
+simulated stop-start prices with no momentum at all, it flags a negative run of three 38% of the
+time and a positive one 2%. Skipping flat months tips it to 0% and 89%. This index skips them and
+measures each change against the window's median shock instead of zero: 14% and 12%.
+
 ### Crypto market statistical refinery — [`crypto-ticks-refinery-glue-dynamo`](crypto-ticks-refinery-glue-dynamo/)
 
 340,971,834 Binance spot trades across BTCUSDT, ETHUSDT and SOLUSDT for January 2025, aggregated by
@@ -127,6 +152,7 @@ prerequisites and its deploy steps. In short:
 | credit-mailer on Azure | Docker, for Azurite and SQL Server 2022 |
 | sba-credit-risk | Python 3.12 and pandas 3 |
 | voucher-float, sovereign-curves | Python 3.12+ and the project's `requirements.txt` |
+| ber-ism-south-africa | Python 3.12, R 4.6 with BER's `bertheme`, and Microsoft Edge to print the brief; BEA's monthly flat files for the US check |
 
 Crypto-ticks and latvia-company-credit also run inside AWS's own Glue 4.0 and 5.0 images through
 `./local-docker-development.sh`. AWS names in each project, such as buckets, roles and job names,
